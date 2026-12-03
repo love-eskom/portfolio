@@ -19,229 +19,6 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/about.css" />
 
-    <style>
-        .about-hero {
-            padding: 90px 0 65px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .about-hero h1 {
-            margin-top: 15px;
-            font-size: clamp(40px, 6vw, 64px);
-            letter-spacing: -0.06em;
-        }
-
-        .about-hero .intro {
-            max-width: 720px;
-            margin-top: 25px;
-            color: var(--text-secondary);
-            font-size: 16px;
-            line-height: 1.9;
-        }
-
-        .about-content {
-            padding: 75px 0 100px;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 300px;
-            gap: 70px;
-            align-items: start;
-        }
-
-        .about-main section {
-            margin-bottom: 55px;
-        }
-
-        .about-main h2 {
-            font-size: 23px;
-            font-weight: 500;
-            letter-spacing: -0.04em;
-            margin-bottom: 20px;
-        }
-
-        .about-main p {
-            color: var(--text-secondary);
-            font-size: 14px;
-            line-height: 1.9;
-            margin-bottom: 14px;
-        }
-
-        .education-card {
-            padding: 24px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            background: var(--surface);
-        }
-
-        .education-card .school-label {
-            color: var(--accent);
-            font-family: var(--font-mono);
-            font-size: 10px;
-            letter-spacing: .08em;
-        }
-
-        .education-card h3 {
-            margin-top: 15px;
-            font-size: 18px;
-            font-weight: 500;
-        }
-
-        .education-card p {
-            margin-top: 8px;
-            color: var(--text-secondary);
-            font-size: 13px;
-        }
-
-        .education-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 22px;
-            padding-top: 18px;
-            border-top: 1px solid var(--border);
-        }
-
-        .education-meta span {
-            font-family: var(--font-mono);
-            font-size: 11px;
-            color: var(--text-muted);
-        }
-
-        .profile-list {
-            border-top: 1px solid var(--border);
-        }
-
-        .profile-row {
-            display: grid;
-            grid-template-columns: 180px 1fr;
-            gap: 24px;
-            padding: 18px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .profile-row .label {
-            color: var(--text-muted);
-            font-family: var(--font-mono);
-            font-size: 11px;
-        }
-
-        .profile-row .value {
-            color: var(--text-secondary);
-            font-size: 13px;
-        }
-
-        .cert-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .cert-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            padding: 17px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            background: var(--surface);
-        }
-
-        .cert-item h3 {
-            font-size: 13px;
-            font-weight: 500;
-        }
-
-        .cert-item p {
-            margin: 5px 0 0;
-            font-size: 11px;
-        }
-
-        .cert-status {
-            flex-shrink: 0;
-            color: var(--text-muted);
-            font-family: var(--font-mono);
-            font-size: 10px;
-        }
-
-        .cert-status.completed {
-            color: var(--green);
-        }
-
-        .about-sidebar {
-            position: sticky;
-            top: 95px;
-        }
-
-        .sidebar-card {
-            padding: 24px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            background: var(--surface);
-            margin-bottom: 16px;
-        }
-
-        .sidebar-card h3 {
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        .sidebar-card p {
-            color: var(--text-secondary);
-            font-size: 12px;
-            margin-top: 10px;
-            line-height: 1.8;
-        }
-
-        .sidebar-links {
-            display: flex;
-            flex-direction: column;
-            gap: 13px;
-            margin-top: 18px;
-        }
-
-        .sidebar-links a {
-            color: var(--text-secondary);
-            font-size: 12px;
-            transition: color var(--transition);
-        }
-
-        .sidebar-links a:hover {
-            color: var(--accent);
-        }
-
-        .about-cta {
-            margin-top: 25px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        @media(max-width: 800px) {
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .about-sidebar {
-                position: static;
-            }
-        }
-
-        @media(max-width: 550px) {
-            .profile-row {
-                grid-template-columns: 1fr;
-                gap: 8px;
-            }
-
-            .cert-item {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-        }
-    </style>
 </head>
 
 <body>
@@ -249,8 +26,9 @@
     <header class="site-header">
         <div class="container nav-wrapper">
 
-            <a href="index.html" class="brand">
-                khulekani<span>.dev</span>
+            <!-- Brand logo -->
+            <a href="index.html" class="brand-logo" aria-label="Home">
+                <img src="./assets/images/favicon/favicon.svg" alt="" width="24" height="24">
             </a>
 
             <nav class="nav-links">
@@ -333,23 +111,15 @@
                         <h2>Career direction</h2>
 
                         <p>
-                            My primary career direction is Blue Team security,
-                            particularly Security Operations Centre (SOC)
-                            environments, security monitoring and detection.
+                            As a Computer Science student, I'm building a
+                            balanced foundation across software engineering, 
+                            networking, and cybersecurity rather than limiting
+                            myself to a single path too early.
                         </p>
 
                         <p>
-                            I'm also actively developing networking skills.
-                            Understanding infrastructure, traffic flows,
-                            routing, segmentation and troubleshooting provides
-                            an important foundation for security work.
-                        </p>
-
-                        <p>
-                            My long-term objective is to become a technically
-                            strong security professional capable of investigating
-                            incidents, engineering detection capabilities and
-                            understanding the infrastructure behind them.
+                            Each area strengthens the others: writing software helps me build useful tools, networking shows me how systems connect
+                            and communicate, and cybersecurity teaches me how to protect them.
                         </p>
 
                     </section>
@@ -469,12 +239,12 @@
 
                             <article class="cert-item">
                                 <div>
-                                    <h3>Fortinet Training</h3>
-                                    <p>Network security fundamentals</p>
+                                    <h3>Fortinet Cybersecurity Certifications</h3>
+                                    <p>NSE 1, NSE 2 &amp; Cloud Fundamentals 1.0</p>
                                 </div>
-
-                                <span class="cert-status">
-                                    IN PROGRESS
+                            
+                                <span class="cert-status completed">
+                                    COMPLETED
                                 </span>
                             </article>
 
@@ -611,7 +381,6 @@
 
     <footer class="site-footer">
         <div class="container footer-content">
-            <a href="index.html" class="brand">khulekani<span>.dev</span></a>
             <p class="tagline">BUILD &middot; DETECT &middot; DEFEND</p>
             <span class="footer-copy">&copy; 2026</span>
         </div>
