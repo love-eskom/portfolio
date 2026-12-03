@@ -1,194 +1,300 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MiniSOC — Stateful Detection Engine | Khulekani</title>
-    <meta name="description"
-        content="MiniSOC is a modular Python security monitoring project exploring normalized security events, reusable log parsers, detection engineering and alert generation.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
+      rel="icon"
+      type="image/svg+xml"
+      href="../assets/images/favicon/favicon.svg"
+    />
+    <meta
+      name="description"
+      content="MiniSOC is a modular Python security monitoring project exploring normalized security events, reusable log parsers, detection engineering and alert generation."
+    />
 
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="../assets/css/projects.css">
-</head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
 
-<body>
-    <header class="navbar">
-        <a href="../index.html" class="logo">khulekani<span>.dev</span></a>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/projects.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrapper">
+        <a href="../index.html" class="brand-logo" aria-label="Home">
+          <img
+            src="../assets/images/favicon/favicon.svg"
+            alt=""
+            width="34"
+            height="34"
+          />
+        </a>
+
         <nav class="nav-links">
-            <a href="../projects.html">Projects</a>
-            <a href="../notes.html">Notes</a>
-            <a href="../about.html">About</a>
+          <a href="../projects.html">Projects</a>
+          <a href="../notes.html">Notes</a>
+          <a href="../about.html">About</a>
         </nav>
-        <a href="../index.html#contact" class="nav-contact">Contact ↗</a>
+
+        <a href="../index.html#contact" class="nav-contact">
+          Contact <span>↗</span>
+        </a>
+      </div>
     </header>
 
     <main class="project-page">
-        <div class="eyebrow">MINISOC / DETECTION ENGINEERING</div>
-        <h1>MiniSOC —<br>Stateful Detection Engine.</h1>
-        <p class="lede">A modular Python security-monitoring project exploring how raw authentication logs can be
-            transformed into normalized events, processed through reusable components and used as the foundation for
-            detection and alerting.</p>
+      <div class="eyebrow">MINISOC / DETECTION ENGINEERING</div>
+      <h1>MiniSOC —<br />Stateful Detection Engine.</h1>
+      <p class="lede">
+        A modular Python security-monitoring project exploring how raw
+        authentication logs can be transformed into normalized events, processed
+        through reusable components and used as the foundation for detection and
+        alerting.
+      </p>
 
-        <div class="meta">
-            <span>PYTHON</span>
-            <span>EVENT NORMALIZATION</span>
-            <span>LOG PARSING</span>
-            <span>DETECTION ENGINEERING</span>
-            <span>IN DEVELOPMENT</span>
+      <div class="meta">
+        <span>PYTHON</span>
+        <span>EVENT NORMALIZATION</span>
+        <span>LOG PARSING</span>
+        <span>DETECTION ENGINEERING</span>
+        <span>IN DEVELOPMENT</span>
+      </div>
+
+      <div class="actions">
+        <a
+          class="primary"
+          href="https://github.com/love-eskom/MiniSOC"
+          target="_blank"
+          rel="noopener noreferrer"
+          >View repository ↗</a
+        >
+        <a href="../notes.html">Engineering notes</a>
+      </div>
+
+      <section>
+        <div class="section-label">01 / PROJECT CONTEXT</div>
+        <h2>From raw logs to structured security events</h2>
+        <p>
+          Security logs are produced in source-specific formats. Building
+          detection logic directly around every raw format can make a monitoring
+          system difficult to extend and maintain.
+        </p>
+        <p>
+          MiniSOC explores a more structured approach: parse source data into a
+          common event representation, then build further processing and
+          detection capabilities around that normalized model.
+        </p>
+        <p>
+          The project is being developed incrementally, with an emphasis on
+          clear component boundaries, predictable behaviour and tests that
+          verify each part of the system.
+        </p>
+      </section>
+
+      <section>
+        <div class="section-label">02 / SYSTEM DESIGN</div>
+        <h2>A modular processing pipeline</h2>
+        <p>
+          The intended architecture separates source-specific parsing from the
+          shared event model and the components that will consume those events.
+        </p>
+        <div class="grid">
+          <article class="tile">
+            <span class="num">01 / INPUT</span>
+            <h3>Log sources</h3>
+            <p>
+              Authentication logs provide the raw records that enter the
+              processing pipeline.
+            </p>
+          </article>
+          <article class="tile">
+            <span class="num">02 / PARSING</span>
+            <h3>Parser layer</h3>
+            <p>
+              Dedicated parsers interpret source-specific records and extract
+              relevant fields.
+            </p>
+          </article>
+          <article class="tile">
+            <span class="num">03 / NORMALIZATION</span>
+            <h3>Event model</h3>
+            <p>
+              Parsed records are represented using a consistent EventSchema.
+            </p>
+          </article>
+          <article class="tile">
+            <span class="num">04 / DETECTION</span>
+            <h3>Detection logic</h3>
+            <p>
+              Normalized events provide a consistent input for detection
+              components being developed.
+            </p>
+          </article>
+          <article class="tile">
+            <span class="num">05 / RESPONSE</span>
+            <h3>Alert model</h3>
+            <p>
+              Structured alerts associate findings with relevant events and
+              supporting evidence.
+            </p>
+          </article>
+          <article class="tile">
+            <span class="num">06 / QUALITY</span>
+            <h3>Automated tests</h3>
+            <p>
+              Pytest tests check model behaviour, parser contracts and expected
+              parsing outcomes.
+            </p>
+          </article>
         </div>
-
-        <div class="actions">
-            <a class="primary" href="https://github.com/love-eskom/MiniSOC" target="_blank"
-                rel="noopener noreferrer">View
-                repository ↗</a>
-            <a href="../notes.html">Engineering notes</a>
+        <div class="callout">
+          The pipeline describes the system's architecture and direction. Not
+          every stage is complete yet; implementation status is tracked
+          separately below.
         </div>
+      </section>
 
-        <section>
-            <div class="section-label">01 / PROJECT CONTEXT</div>
-            <h2>From raw logs to structured security events</h2>
-            <p>Security logs are produced in source-specific formats. Building detection logic directly around every raw
-                format can make a monitoring system difficult to extend and maintain.</p>
-            <p>MiniSOC explores a more structured approach: parse source data into a common event representation, then
-                build further processing and detection capabilities around that normalized model.</p>
-            <p>The project is being developed incrementally, with an emphasis on clear component boundaries, predictable
-                behaviour and tests that verify each part of the system.</p>
-        </section>
+      <section>
+        <div class="section-label">03 / IMPLEMENTATION</div>
+        <h2>Core components implemented</h2>
+        <p>
+          The initial development work establishes the data structures and
+          parser foundation needed for a maintainable detection system.
+        </p>
+        <ul>
+          <li>
+            <strong>EventSchema:</strong> a normalized event model with fields
+            including timestamp, source IP, user and event type.
+          </li>
+          <li>
+            <strong>Alert:</strong> a structured alert model that associates
+            events with evidence and alert information.
+          </li>
+          <li>
+            <strong>BaseParser:</strong> an abstract base class defining a
+            common interface for parser implementations.
+          </li>
+          <li>
+            <strong>LinuxAuthParser:</strong> parses Linux authentication log
+            entries for accepted and failed SSH authentication, extracting
+            relevant fields such as source IP, user, event type and timestamp.
+          </li>
+          <li>
+            <strong>Parser behaviour:</strong> non-matching log lines are
+            discarded rather than being stored as parsed events.
+          </li>
+          <li>
+            <strong>Automated tests:</strong> pytest coverage has been added for
+            the event model, alert model and parser behaviour.
+          </li>
+        </ul>
+      </section>
 
-        <section>
-            <div class="section-label">02 / SYSTEM DESIGN</div>
-            <h2>A modular processing pipeline</h2>
-            <p>The intended architecture separates source-specific parsing from the shared event model and the
-                components that will consume those events.</p>
-            <div class="grid">
-                <article class="tile">
-                    <span class="num">01 / INPUT</span>
-                    <h3>Log sources</h3>
-                    <p>Authentication logs provide the raw records that enter the processing pipeline.</p>
-                </article>
-                <article class="tile">
-                    <span class="num">02 / PARSING</span>
-                    <h3>Parser layer</h3>
-                    <p>Dedicated parsers interpret source-specific records and extract relevant fields.</p>
-                </article>
-                <article class="tile">
-                    <span class="num">03 / NORMALIZATION</span>
-                    <h3>Event model</h3>
-                    <p>Parsed records are represented using a consistent EventSchema.</p>
-                </article>
-                <article class="tile">
-                    <span class="num">04 / DETECTION</span>
-                    <h3>Detection logic</h3>
-                    <p>Normalized events provide a consistent input for detection components being developed.</p>
-                </article>
-                <article class="tile">
-                    <span class="num">05 / RESPONSE</span>
-                    <h3>Alert model</h3>
-                    <p>Structured alerts associate findings with relevant events and supporting evidence.</p>
-                </article>
-                <article class="tile">
-                    <span class="num">06 / QUALITY</span>
-                    <h3>Automated tests</h3>
-                    <p>Pytest tests check model behaviour, parser contracts and expected parsing outcomes.</p>
-                </article>
-            </div>
-            <div class="callout">The pipeline describes the system's architecture and direction. Not every stage is
-                complete yet; implementation status is tracked separately below.</div>
-        </section>
+      <section>
+        <div class="section-label">04 / ENGINEERING DECISIONS</div>
+        <h2>Why normalize events?</h2>
+        <p>
+          A parser should understand the format of its input source; detection
+          logic should work with consistent event data. Keeping those
+          responsibilities separate reduces the need for detection components to
+          know the details of every log format.
+        </p>
+        <p>
+          The shared EventSchema provides a predictable contract between parsing
+          and later processing. The BaseParser abstraction gives future parsers
+          a common interface, while independent tests help verify that each
+          component behaves as expected.
+        </p>
+        <p>
+          This is also the focus of the project's technical writing: documenting
+          the reasoning behind the normalized event model, its fields and the
+          interfaces around it.
+        </p>
+      </section>
 
-        <section>
-            <div class="section-label">03 / IMPLEMENTATION</div>
-            <h2>Core components implemented</h2>
-            <p>The initial development work establishes the data structures and parser foundation needed for a
-                maintainable detection system.</p>
-            <ul>
-                <li><strong>EventSchema:</strong> a normalized event model with fields including timestamp, source IP,
-                    user and event type.</li>
-                <li><strong>Alert:</strong> a structured alert model that associates events with evidence and alert
-                    information.</li>
-                <li><strong>BaseParser:</strong> an abstract base class defining a common interface for parser
-                    implementations.</li>
-                <li><strong>LinuxAuthParser:</strong> parses Linux authentication log entries for accepted and failed
-                    SSH authentication, extracting relevant fields such as source IP, user, event type and timestamp.
-                </li>
-                <li><strong>Parser behaviour:</strong> non-matching log lines are discarded rather than being stored as
-                    parsed events.</li>
-                <li><strong>Automated tests:</strong> pytest coverage has been added for the event model, alert model
-                    and parser behaviour.</li>
-            </ul>
-        </section>
-
-        <section>
-            <div class="section-label">04 / ENGINEERING DECISIONS</div>
-            <h2>Why normalize events?</h2>
-            <p>A parser should understand the format of its input source; detection logic should work with consistent
-                event data. Keeping those responsibilities separate reduces the need for detection components to know
-                the details of every log format.</p>
-            <p>The shared EventSchema provides a predictable contract between parsing and later processing. The
-                BaseParser abstraction gives future parsers a common interface, while independent tests help verify that
-                each component behaves as expected.</p>
-            <p>This is also the focus of the project's technical writing: documenting the reasoning behind the
-                normalized event model, its fields and the interfaces around it.</p>
-        </section>
-
-        <section>
-            <div class="section-label">05 / VALIDATION</div>
-            <h2>Testing component behaviour</h2>
-            <p>Testing is being used to validate the system's foundations as they are introduced. Current tests cover
-                event construction, alert behaviour and Linux authentication parsing, including expected extraction and
-                handling of non-matching records.</p>
-            <div class="callout">
-                <strong>Test command</strong><br>
-                <code>Under progress</code><br>
-                <!-- Run the test suite from the project environment. Add the current test count, execution output and any
+      <section>
+        <div class="section-label">05 / VALIDATION</div>
+        <h2>Testing component behaviour</h2>
+        <p>
+          Testing is being used to validate the system's foundations as they are
+          introduced. Current tests cover event construction, alert behaviour
+          and Linux authentication parsing, including expected extraction and
+          handling of non-matching records.
+        </p>
+        <div class="callout">
+          <strong>Test command</strong><br />
+          <code>Under progress</code><br />
+          <!-- Run the test suite from the project environment. Add the current test count, execution output and any
                 coverage figures here only after verifying them against the repository. -->
-            </div>
-        </section>
-
-        <section>
-            <div class="section-label">06 / DEVELOPMENT ROADMAP</div>
-            <h2>Building the next layers</h2>
-            <ul>
-                <li><span class="status">FOUNDATION</span> — normalized event model, alert model and parser abstraction.
-                </li>
-                <li><span class="status">IMPLEMENTED</span> — initial Linux authentication parser and associated tests.
-                </li>
-                <li><span class="status">NEXT</span> — continue developing detection components around normalized
-                    events.</li>
-                <li><span class="status">PLANNED</span> — expand stateful detection and event correlation.</li>
-                <li><span class="status">PLANNED</span> — broaden supported log sources and parser implementations.</li>
-                <li><span class="status">PLANNED</span> — develop reporting and analyst-oriented investigation
-                    workflows.</li>
-            </ul>
-            <div class="callout">Roadmap labels describe development direction, not completed functionality. This page
-                should be updated as each capability is implemented and tested.</div>
-        </section>
-
-        <section>
-            <div class="section-label">07 / ENGINEERING REFLECTION</div>
-            <h2>Designing the system, not just the rules</h2>
-            <p>MiniSOC is an exercise in combining software engineering with defensive security. The work involves more
-                than writing detection conditions: it requires thinking about input formats, data contracts, component
-                boundaries, error handling and testability.</p>
-            <p>As the project grows, the goal is to keep each part understandable and independently verifiable while
-                developing a practical foundation for security-event analysis.</p>
-        </section>
-
-        <div class="footer">
-            <div>
-                <div class="eyebrow">BUILD. DETECT. DEFEND.</div>
-                <p>Software · Networks · Security</p>
-            </div>
-            <a href="../projects.html">← Back to projects</a>
         </div>
-    </main>
-</body>
+      </section>
 
+      <section>
+        <div class="section-label">06 / DEVELOPMENT ROADMAP</div>
+        <h2>Building the next layers</h2>
+        <ul>
+          <li>
+            <span class="status">FOUNDATION</span> — normalized event model,
+            alert model and parser abstraction.
+          </li>
+          <li>
+            <span class="status">IMPLEMENTED</span> — initial Linux
+            authentication parser and associated tests.
+          </li>
+          <li>
+            <span class="status">NEXT</span> — continue developing detection
+            components around normalized events.
+          </li>
+          <li>
+            <span class="status">PLANNED</span> — expand stateful detection and
+            event correlation.
+          </li>
+          <li>
+            <span class="status">PLANNED</span> — broaden supported log sources
+            and parser implementations.
+          </li>
+          <li>
+            <span class="status">PLANNED</span> — develop reporting and
+            analyst-oriented investigation workflows.
+          </li>
+        </ul>
+        <div class="callout">
+          Roadmap labels describe development direction, not completed
+          functionality. This page should be updated as each capability is
+          implemented and tested.
+        </div>
+      </section>
+
+      <section>
+        <div class="section-label">07 / ENGINEERING REFLECTION</div>
+        <h2>Designing the system, not just the rules</h2>
+        <p>
+          MiniSOC is an exercise in combining software engineering with
+          defensive security. The work involves more than writing detection
+          conditions: it requires thinking about input formats, data contracts,
+          component boundaries, error handling and testability.
+        </p>
+        <p>
+          As the project grows, the goal is to keep each part understandable and
+          independently verifiable while developing a practical foundation for
+          security-event analysis.
+        </p>
+      </section>
+
+      <div class="footer">
+        <div>
+          <div class="eyebrow">BUILD. DETECT. DEFEND.</div>
+          <p>Software · Networks · Security</p>
+        </div>
+        <a href="../projects.html">← Back to projects</a>
+      </div>
+    </main>
+  </body>
 </html>

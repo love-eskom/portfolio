@@ -1,324 +1,247 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Engineering Notes | Khulekani</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="./assets/images/favicon/favicon.svg"
+    />
 
-    <meta name="description"
-          content="Technical notes, security research, engineering decisions, network troubleshooting and lessons from practical projects.">
+    <meta
+      name="description"
+      content="Technical notes, security research, engineering decisions, network troubleshooting and lessons from practical projects."
+    />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-          rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
 
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/notes.css">
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/notes.css" />
 
-    <style>
-        
-    </style>
-</head>
+    <style></style>
+  </head>
 
-<body>
-
-<header class="site-header">
-    <div class="container nav-wrapper">
-
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrapper">
         <!-- Brand logo -->
         <a href="index.html" class="brand-logo" aria-label="Home">
-            <img src="./assets/images/favicon/favicon.svg" alt="" width="24" height="24">
+          <img
+            src="./assets/images/favicon/favicon.svg"
+            alt=""
+            width="24"
+            height="24"
+          />
         </a>
 
         <nav class="nav-links">
-            <a href="projects.html">Projects</a>
-            <a href="notes.html">Notes</a>
-            <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="notes.html">Notes</a>
+          <a href="about.html">About</a>
         </nav>
 
-        <a href="index.html#contact" class="nav-contact">
-            Contact ↗
-        </a>
+        <a href="index.html#contact" class="nav-contact"> Contact ↗ </a>
+      </div>
+    </header>
 
-    </div>
-</header>
-
-
-<main>
-
-    <section class="notes-hero container">
-
+    <main>
+      <section class="notes-hero container">
         <span class="section-label">
-            KNOWLEDGE BASE / TECHNICAL DOCUMENTATION
+          KNOWLEDGE BASE / TECHNICAL DOCUMENTATION
         </span>
 
         <h1>Engineering Notes.</h1>
 
         <p>
-            Technical documentation, troubleshooting records,
-            security research and lessons learned while building
-            systems and developing engineering skills.
-
-            These notes document not just what worked, but why
-            it worked and what I learned along the way.
+          Technical documentation, troubleshooting records, security research
+          and lessons learned while building systems and developing engineering
+          skills. These notes document not just what worked, but why it worked
+          and what I learned along the way.
         </p>
+      </section>
 
-    </section>
-
-
-    <section class="notes-main container">
-
-
+      <section class="notes-main container">
         <div class="notes-intro">
+          <h2>Technical writing</h2>
 
-            <h2>Technical writing</h2>
-
-            <span>RESEARCH / DOCUMENTATION</span>
-
+          <span>RESEARCH / DOCUMENTATION</span>
         </div>
-
 
         <div class="article-list">
+          <!-- Detection Engineering -->
+          <article class="article-card">
+            <div class="article-meta">
+              <span class="article-category"> DETECTION ENGINEERING </span>
 
+              <span class="article-status"> IN DEVELOPMENT </span>
+            </div>
 
-            <!-- Detection Engineering -->
-            <article class="article-card">
+            <div class="article-content">
+              <h3>Designing a Normalized Security Event Model</h3>
 
-                <div class="article-meta">
-                    <span class="article-category">
-                        DETECTION ENGINEERING
-                    </span>
+              <p>
+                Exploring how raw authentication logs can be transformed into
+                structured event objects with consistent fields, predictable
+                behaviour and clear interfaces.
+              </p>
 
-                    <span class="article-status">
-                        IN DEVELOPMENT
-                    </span>
-                </div>
+              <div class="article-tags">
+                <span>Python</span>
+                <span>Dataclasses</span>
+                <span>Architecture</span>
+                <span>MiniSOC</span>
+              </div>
+            </div>
 
-                <div class="article-content">
+            <span class="article-read">Project notes</span>
+          </article>
 
-                    <h3>
-                        Designing a Normalized Security Event Model
-                    </h3>
+          <!-- Stateful detection -->
+          <article class="article-card">
+            <div class="article-meta">
+              <span class="article-category"> SECURITY MONITORING </span>
 
-                    <p>
-                        Exploring how raw authentication logs can be
-                        transformed into structured event objects
-                        with consistent fields, predictable behaviour
-                        and clear interfaces.
-                    </p>
+              <span class="article-status"> IN DEVELOPMENT </span>
+            </div>
 
-                    <div class="article-tags">
-                        <span>Python</span>
-                        <span>Dataclasses</span>
-                        <span>Architecture</span>
-                        <span>MiniSOC</span>
-                    </div>
+            <div class="article-content">
+              <h3>Why Detection Systems Need State</h3>
 
-                </div>
+              <p>
+                Understanding why individual log entries aren't always
+                sufficient, and how temporal correlation can identify patterns
+                across multiple events.
+              </p>
 
-                <span class="article-read">Project notes</span>
+              <div class="article-tags">
+                <span>Detection Logic</span>
+                <span>State</span>
+                <span>Time Windows</span>
+              </div>
+            </div>
 
-            </article>
+            <span class="article-read">Project notes</span>
+          </article>
 
+          <!-- Parser -->
+          <article class="article-card">
+            <div class="article-meta">
+              <span class="article-category"> SOFTWARE ENGINEERING </span>
 
-            <!-- Stateful detection -->
-            <article class="article-card">
+              <span class="article-status"> IN DEVELOPMENT </span>
+            </div>
 
-                <div class="article-meta">
-                    <span class="article-category">
-                        SECURITY MONITORING
-                    </span>
+            <div class="article-content">
+              <h3>Building a Linux Authentication Log Parser</h3>
 
-                    <span class="article-status">
-                        IN DEVELOPMENT
-                    </span>
-                </div>
+              <p>
+                Parsing SSH authentication events, extracting relevant fields,
+                handling malformed inputs and designing a reusable parser
+                interface.
+              </p>
 
-                <div class="article-content">
+              <div class="article-tags">
+                <span>Regex</span>
+                <span>Linux</span>
+                <span>Python</span>
+                <span>Testing</span>
+              </div>
+            </div>
 
-                    <h3>
-                        Why Detection Systems Need State
-                    </h3>
+            <span class="article-read">Project notes</span>
+          </article>
 
-                    <p>
-                        Understanding why individual log entries
-                        aren't always sufficient, and how temporal
-                        correlation can identify patterns across
-                        multiple events.
-                    </p>
+          <!-- Networking -->
+          <article class="article-card">
+            <div class="article-meta">
+              <span class="article-category"> NETWORK ENGINEERING </span>
 
-                    <div class="article-tags">
-                        <span>Detection Logic</span>
-                        <span>State</span>
-                        <span>Time Windows</span>
-                    </div>
+              <span class="article-status"> IN DEVELOPMENT </span>
+            </div>
 
-                </div>
+            <div class="article-content">
+              <h3>Troubleshooting Inter-VLAN Connectivity</h3>
 
-                <span class="article-read">Project notes</span>
+              <p>
+                A methodical approach to investigating VLAN configuration,
+                trunking, routing, ACL behaviour and connectivity failures.
+              </p>
 
-            </article>
+              <div class="article-tags">
+                <span>VLANs</span>
+                <span>ACLs</span>
+                <span>Routing</span>
+                <span>Troubleshooting</span>
+              </div>
+            </div>
 
+            <span class="article-read">Lab notes</span>
+          </article>
 
-            <!-- Parser -->
-            <article class="article-card">
+          <!-- Network scanning -->
+          <article class="article-card">
+            <div class="article-meta">
+              <span class="article-category"> NETWORK TOOLING </span>
 
-                <div class="article-meta">
-                    <span class="article-category">
-                        SOFTWARE ENGINEERING
-                    </span>
+              <span class="article-status"> IN DEVELOPMENT </span>
+            </div>
 
-                    <span class="article-status">
-                        IN DEVELOPMENT
-                    </span>
-                </div>
+            <div class="article-content">
+              <h3>Building a Network Scanner with Python Sockets</h3>
 
-                <div class="article-content">
+              <p>
+                Exploring TCP connectivity, socket timeouts, port scanning,
+                error handling and the design of a lightweight network utility.
+              </p>
 
-                    <h3>
-                        Building a Linux Authentication Log Parser
-                    </h3>
+              <div class="article-tags">
+                <span>Python</span>
+                <span>Sockets</span>
+                <span>TCP</span>
+                <span>Networking</span>
+              </div>
+            </div>
 
-                    <p>
-                        Parsing SSH authentication events, extracting
-                        relevant fields, handling malformed inputs
-                        and designing a reusable parser interface.
-                    </p>
-
-                    <div class="article-tags">
-                        <span>Regex</span>
-                        <span>Linux</span>
-                        <span>Python</span>
-                        <span>Testing</span>
-                    </div>
-
-                </div>
-
-                <span class="article-read">Project notes</span>
-
-            </article>
-
-
-            <!-- Networking -->
-            <article class="article-card">
-
-                <div class="article-meta">
-                    <span class="article-category">
-                        NETWORK ENGINEERING
-                    </span>
-
-                    <span class="article-status">
-                        IN DEVELOPMENT
-                    </span>
-                </div>
-
-                <div class="article-content">
-
-                    <h3>
-                        Troubleshooting Inter-VLAN Connectivity
-                    </h3>
-
-                    <p>
-                        A methodical approach to investigating VLAN
-                        configuration, trunking, routing, ACL behaviour
-                        and connectivity failures.
-                    </p>
-
-                    <div class="article-tags">
-                        <span>VLANs</span>
-                        <span>ACLs</span>
-                        <span>Routing</span>
-                        <span>Troubleshooting</span>
-                    </div>
-
-                </div>
-
-                <span class="article-read">Lab notes</span>
-
-            </article>
-
-
-            <!-- Network scanning -->
-            <article class="article-card">
-
-                <div class="article-meta">
-                    <span class="article-category">
-                        NETWORK TOOLING
-                    </span>
-
-                    <span class="article-status">
-                        IN DEVELOPMENT
-                    </span>
-                </div>
-
-                <div class="article-content">
-
-                    <h3>
-                        Building a Network Scanner with Python Sockets
-                    </h3>
-
-                    <p>
-                        Exploring TCP connectivity, socket timeouts,
-                        port scanning, error handling and the design
-                        of a lightweight network utility.
-                    </p>
-
-                    <div class="article-tags">
-                        <span>Python</span>
-                        <span>Sockets</span>
-                        <span>TCP</span>
-                        <span>Networking</span>
-                    </div>
-
-                </div>
-
-                <span class="article-read">Lab notes</span>
-
-            </article>
-
-
+            <span class="article-read">Lab notes</span>
+          </article>
         </div>
-
 
         <div class="notes-callout">
+          <span class="section-label">DOCUMENTATION PRINCIPLE</span>
 
-            <span class="section-label">DOCUMENTATION PRINCIPLE</span>
+          <h3>Documentation is part of the engineering.</h3>
 
-            <h3>Documentation is part of the engineering.</h3>
+          <p>
+            Every note is grounded in practical work, experimentation, technical
+            investigation or a documented engineering decision. The goal is to
+            create a record of learning that can be revisited, verified and
+            improved.
+          </p>
 
-            <p>
-                Every note is grounded in practical work,
-                experimentation, technical investigation or
-                a documented engineering decision.
-                The goal is to create a record of learning
-                that can be revisited, verified and improved.
-            </p>
-
-            <a href="projects.html">
-                Explore the projects behind these notes →
-            </a>
-
+          <a href="projects.html">
+            Explore the projects behind these notes →
+          </a>
         </div>
+      </section>
+    </main>
 
-
-    </section>
-
-</main>
-
-
-<!-- =========================================
+    <!-- =========================================
      FOOTER
 ========================================= -->
-<footer class="site-footer">
-    <div class="container footer-content">
+    <footer class="site-footer">
+      <div class="container footer-content">
         <p class="tagline">BUILD &middot; DETECT &middot; DEFEND</p>
         <span class="footer-copy">&copy; 2026</span>
-    </div>
-</footer>
-
-</body>
+      </div>
+    </footer>
+  </body>
 </html>

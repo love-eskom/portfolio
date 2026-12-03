@@ -1,205 +1,270 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enterprise Office Network | Khulekani</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../assets/images/favicon/favicon.svg"
+    />
+    <meta
+      name="description"
+      content="A Packet Tracer enterprise networking lab covering VLANs, routing, services, SSH and ACLs."
+    />
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Enterprise Office Network | Khulekani</title>
-  <meta name="description"
-    content="A Packet Tracer enterprise networking lab covering VLANs, routing, services, SSH and ACLs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/projects.css" />
+  </head>
 
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/projects.css">
-</head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrapper">
+        <a href="../index.html" class="brand-logo" aria-label="Home">
+          <img
+            src="../assets/images/favicon/favicon.svg"
+            alt=""
+            width="34"
+            height="34"
+          />
+        </a>
 
-<body>
+        <nav class="nav-links">
+          <a href="../projects.html">Projects</a>
+          <a href="../notes.html">Notes</a>
+          <a href="../about.html">About</a>
+        </nav>
 
-  <header class="navbar">
-    <a href="../index.html" class="logo">khulekani<span>.dev</span></a>
-    <nav class="nav-links">
-      <a href="../projects.html">Projects</a>
-      <a href="../notes.html">Notes</a>
-      <a href="../about.html">About</a>
-    </nav>
-    <a href="../index.html#contact" class="nav-contact">Contact ↗</a>
-  </header>
-
-  <main class="project-page">
-    <div class="eyebrow">LAB-001 / NETWORK ENGINEERING</div>
-    <h1>Enterprise Office Network.</h1>
-    <p class="lede">A practical network-design lab exploring segmentation, inter-VLAN connectivity, infrastructure
-      services and access control.</p>
-
-    <div class="meta">
-      <span>CISCO PACKET TRACER</span>
-      <span>VLANs</span>
-      <span>ROUTING</span>
-      <span>ACLs</span>
-      <span>NETWORK SERVICES</span>
-      <span>COMPLETED</span>
-    </div>
-
-    <div class="actions">
-      <a class="primary" href="https://github.com/love-eskom" target="_blank" rel="noopener noreferrer">GitHub profile
-        ↗</a>
-      <a href="../projects.html">All projects</a>
-    </div>
-
-    <section>
-      <div class="section-label">01 / PROJECT CONTEXT</div>
-      <h2>Designing a segmented office network</h2>
-      <p>This Packet Tracer lab models an enterprise-style office network with multiple VLANs and shared network
-        services. The focus is on understanding how logical segmentation, routing and access controls work together in
-        a small business environment.</p>
-      <p>The lab brings networking concepts into a practical topology rather than treating each protocol or
-        configuration as an isolated exercise.</p>
-    </section>
-
-    <section>
-      <div class="section-label">02 / NETWORK DESIGN</div>
-      <h2>Core infrastructure components</h2>
-      <div class="grid">
-        <article class="tile">
-          <span class="num">01 / SEGMENTATION</span>
-          <h3>VLANs</h3>
-          <p>Separate network groups into logical broadcast domains.</p>
-        </article>
-        <article class="tile">
-          <span class="num">02 / CONNECTIVITY</span>
-          <h3>Inter-VLAN routing</h3>
-          <p>Use router-on-a-stick to provide communication between VLANs.</p>
-        </article>
-        <article class="tile">
-          <span class="num">03 / SERVICES</span>
-          <h3>Network services</h3>
-          <p>Configure DHCP, DNS and web services within the lab environment.</p>
-        </article>
+        <a href="../index.html#contact" class="nav-contact">
+          Contact <span>↗</span>
+        </a>
       </div>
-    </section>
+    </header>
 
-    <section>
-      <div class="section-label">03 / IMPLEMENTATION</div>
-      <h2>Configuration areas</h2>
-      <ul>
-        <li>VLAN creation and port assignment.</li>
-        <li>Trunking and router-on-a-stick configuration.</li>
-        <li>DHCP addressing and DNS service configuration.</li>
-        <li>Web service connectivity.</li>
-        <li>SSH management access.</li>
-        <li>Access control lists (ACLs) to control permitted traffic.</li>
-      </ul>
-    </section>
+    <main class="project-page">
+      <div class="eyebrow">LAB-001 / NETWORK ENGINEERING</div>
+      <h1>Enterprise Office Network.</h1>
+      <p class="lede">
+        A practical network-design lab exploring segmentation, inter-VLAN
+        connectivity, infrastructure services and access control.
+      </p>
 
-    <section>
-      <div class="section-label">04 / ENGINEERING FOCUS</div>
-      <h2>Connectivity, segmentation and control</h2>
-      <p>The important learning outcome is understanding how network components depend on one another. A host can have a
-        valid address and still fail to communicate because of VLAN membership, trunk configuration, routing, gateway
-        settings or filtering rules.</p>
-      <p>ACLs add a security dimension: connectivity should be intentional, not simply unrestricted.</p>
-    </section>
-
-    <section>
-      <div class="section-label">05 / VALIDATION</div>
-      <h2>Demonstrating that the network works</h2>
-      <p>Use your actual Packet Tracer file and verification results to demonstrate the topology. Good evidence
-        includes successful DHCP leases, inter-VLAN reachability where permitted, DNS resolution, web access, SSH
-        management and ACL tests showing both allowed and blocked traffic.</p>
-
-      <!-- Topology Screenshot -->
-      <figure class="case-study-figure topology-figure">
-        <img src="../assets/images/lab-001/topology.png"
-          alt="Cisco Packet Tracer topology showing 5 segmented VLANs, Router-on-a-Stick, and centralized DHCP, DNS, and Web servers">
-        <figcaption>Logical Topology - featuring VLANs 10-50, 802.1Q trunking, Router-on-a-Stick, and centralized
-          servers.</figcaption>
-      </figure>
-
-      <!-- Validation Results Table -->
-      <div class="table-wrapper">
-        <table class="validation-table">
-          <thead>
-            <tr>
-              <th>Test Case</th>
-              <th>Target / Scope</th>
-              <th>Verification Method</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>VLAN Segmentation</td>
-              <td>VLANs 10, 20, 30, 40, 50</td>
-              <td>Verified switchport assignments &amp; 802.1Q trunk status</td>
-              <td><span class="badge-pass">PASS</span></td>
-            </tr>
-            <tr>
-              <td>DHCP Lease Assignment</td>
-              <td>192.168.50.2 (via ip helper-address)</td>
-              <td>Requested dynamic IPv4 addresses across client VLANs</td>
-              <td><span class="badge-pass">PASS</span></td>
-            </tr>
-            <tr>
-              <td>DNS Hostname Resolution</td>
-              <td>192.168.50.3</td>
-              <td>Resolved internal domain names from department hosts</td>
-              <td><span class="badge-pass">PASS</span></td>
-            </tr>
-            <tr>
-              <td>Internal Web Access</td>
-              <td>192.168.50.4 (HTTP)</td>
-              <td>Loaded internal company portal via Packet Tracer browser</td>
-              <td><span class="badge-pass">PASS</span></td>
-            </tr>
-            <tr>
-              <td>SSH Remote Management</td>
-              <td>192.168.30.2 (IT VLAN 30)</td>
-              <td>Authenticated encrypted CLI session from IT admin host</td>
-              <td><span class="badge-pass">PASS</span></td>
-            </tr>
-            <tr>
-              <td>Extended ACL &amp; Port Security</td>
-              <td>Guest VLAN 40 &amp; unused ports</td>
-              <td>Confirmed blocked unauthorized traffic &amp; disabled unused ports</td>
-              <td><span class="badge-pass">PASS</span></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="meta">
+        <span>CISCO PACKET TRACER</span>
+        <span>VLANs</span>
+        <span>ROUTING</span>
+        <span>ACLs</span>
+        <span>NETWORK SERVICES</span>
+        <span>COMPLETED</span>
       </div>
 
-      <!-- Verification Evidence Screenshots -->
-      <div class="evidence-grid">
-        <figure class="case-study-figure">
-          <img src="../assets/images/lab-001/webpage.png" alt="Internal company website hosted on 192.168.50.4">
-          <figcaption>FIG 01 — Internal web server verification.</figcaption>
+      <div class="actions">
+        <a
+          class="primary"
+          href="https://github.com/love-eskom"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub profile ↗</a
+        >
+        <a href="../projects.html">All projects</a>
+      </div>
+
+      <section>
+        <div class="section-label">01 / PROJECT CONTEXT</div>
+        <h2>Designing a segmented office network</h2>
+        <p>
+          This Packet Tracer lab models an enterprise-style office network with
+          multiple VLANs and shared network services. The focus is on
+          understanding how logical segmentation, routing and access controls
+          work together in a small business environment.
+        </p>
+        <p>
+          The lab brings networking concepts into a practical topology rather
+          than treating each protocol or configuration as an isolated exercise.
+        </p>
+      </section>
+
+      <section>
+        <div class="section-label">02 / NETWORK DESIGN</div>
+        <h2>Core infrastructure components</h2>
+        <div class="grid">
+          <article class="tile">
+            <span class="num">01 / SEGMENTATION</span>
+            <h3>VLANs</h3>
+            <p>Separate network groups into logical broadcast domains.</p>
+          </article>
+          <article class="tile">
+            <span class="num">02 / CONNECTIVITY</span>
+            <h3>Inter-VLAN routing</h3>
+            <p>Use router-on-a-stick to provide communication between VLANs.</p>
+          </article>
+          <article class="tile">
+            <span class="num">03 / SERVICES</span>
+            <h3>Network services</h3>
+            <p>
+              Configure DHCP, DNS and web services within the lab environment.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-label">03 / IMPLEMENTATION</div>
+        <h2>Configuration areas</h2>
+        <ul>
+          <li>VLAN creation and port assignment.</li>
+          <li>Trunking and router-on-a-stick configuration.</li>
+          <li>DHCP addressing and DNS service configuration.</li>
+          <li>Web service connectivity.</li>
+          <li>SSH management access.</li>
+          <li>Access control lists (ACLs) to control permitted traffic.</li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="section-label">04 / ENGINEERING FOCUS</div>
+        <h2>Connectivity, segmentation and control</h2>
+        <p>
+          The important learning outcome is understanding how network components
+          depend on one another. A host can have a valid address and still fail
+          to communicate because of VLAN membership, trunk configuration,
+          routing, gateway settings or filtering rules.
+        </p>
+        <p>
+          ACLs add a security dimension: connectivity should be intentional, not
+          simply unrestricted.
+        </p>
+      </section>
+
+      <section>
+        <div class="section-label">05 / VALIDATION</div>
+        <h2>Demonstrating that the network works</h2>
+        <p>
+          Use your actual Packet Tracer file and verification results to
+          demonstrate the topology. Good evidence includes successful DHCP
+          leases, inter-VLAN reachability where permitted, DNS resolution, web
+          access, SSH management and ACL tests showing both allowed and blocked
+          traffic.
+        </p>
+
+        <!-- Topology Screenshot -->
+        <figure class="case-study-figure topology-figure">
+          <img
+            src="../assets/images/lab-001/topology.png"
+            alt="Cisco Packet Tracer topology showing 5 segmented VLANs, Router-on-a-Stick, and centralized DHCP, DNS, and Web servers"
+          />
+          <figcaption>
+            Logical Topology - featuring VLANs 10-50, 802.1Q trunking,
+            Router-on-a-Stick, and centralized servers.
+          </figcaption>
         </figure>
 
-        <figure class="case-study-figure">
-          <img src="../assets/images/lab-001/dns.png" alt="Internal DNS resolution test">
-          <figcaption>FIG 02 — Internal DNS name resolution (192.168.50.3).</figcaption>
-        </figure>
+        <!-- Validation Results Table -->
+        <div class="table-wrapper">
+          <table class="validation-table">
+            <thead>
+              <tr>
+                <th>Test Case</th>
+                <th>Target / Scope</th>
+                <th>Verification Method</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>VLAN Segmentation</td>
+                <td>VLANs 10, 20, 30, 40, 50</td>
+                <td>
+                  Verified switchport assignments &amp; 802.1Q trunk status
+                </td>
+                <td><span class="badge-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td>DHCP Lease Assignment</td>
+                <td>192.168.50.2 (via ip helper-address)</td>
+                <td>Requested dynamic IPv4 addresses across client VLANs</td>
+                <td><span class="badge-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td>DNS Hostname Resolution</td>
+                <td>192.168.50.3</td>
+                <td>Resolved internal domain names from department hosts</td>
+                <td><span class="badge-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td>Internal Web Access</td>
+                <td>192.168.50.4 (HTTP)</td>
+                <td>
+                  Loaded internal company portal via Packet Tracer browser
+                </td>
+                <td><span class="badge-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td>SSH Remote Management</td>
+                <td>192.168.30.2 (IT VLAN 30)</td>
+                <td>Authenticated encrypted CLI session from IT admin host</td>
+                <td><span class="badge-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td>Extended ACL &amp; Port Security</td>
+                <td>Guest VLAN 40 &amp; unused ports</td>
+                <td>
+                  Confirmed blocked unauthorized traffic &amp; disabled unused
+                  ports
+                </td>
+                <td><span class="badge-pass">PASS</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-        <figure class="case-study-figure">
-          <img src="../assets/images/lab-001/ssh.png" alt="Encrypted SSH remote management session to switch">
-          <figcaption>FIG 03 — Remote SSH management session to 192.168.30.1.</figcaption>
-        </figure>
+        <!-- Verification Evidence Screenshots -->
+        <div class="evidence-grid">
+          <figure class="case-study-figure">
+            <img
+              src="../assets/images/lab-001/webpage.png"
+              alt="Internal company website hosted on 192.168.50.4"
+            />
+            <figcaption>FIG 01 — Internal web server verification.</figcaption>
+          </figure>
+
+          <figure class="case-study-figure">
+            <img
+              src="../assets/images/lab-001/dns.png"
+              alt="Internal DNS resolution test"
+            />
+            <figcaption>
+              FIG 02 — Internal DNS name resolution (192.168.50.3).
+            </figcaption>
+          </figure>
+
+          <figure class="case-study-figure">
+            <img
+              src="../assets/images/lab-001/ssh.png"
+              alt="Encrypted SSH remote management session to switch"
+            />
+            <figcaption>
+              FIG 03 — Remote SSH management session to 192.168.30.1.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="footer">
+        <div>
+          <div class="eyebrow">BUILD. DETECT. DEFEND.</div>
+          <p>Software · Networks · Security</p>
+        </div>
+        <a href="../projects.html">← Back to projects</a>
       </div>
-    </section>
-
-    <div class="footer">
-      <div>
-        <div class="eyebrow">BUILD. DETECT. DEFEND.</div>
-        <p>Software · Networks · Security</p>
-      </div>
-      <a href="../projects.html">← Back to projects</a>
-    </div>
-  </main>
-
-</body>
-
+    </main>
+  </body>
 </html>

@@ -1,155 +1,196 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python Network Scanner | Khulekani</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../assets/images/favicon/favicon.svg"
+    />
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Python Network Scanner | Khulekani</title>
-  <meta name="description"
-    content="A Python socket-programming project for scanning TCP ports on authorized lab targets.">
+    <meta
+      name="description"
+      content="A Python socket-programming project for scanning TCP ports on authorized lab targets."
+    />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/projects.css">
-</head>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/projects.css" />
+  </head>
 
-<body>
-  <header class="navbar">
-    <!-- Brand logo -->
-    <a href="index.html" class="brand-logo" aria-label="Home">
-      <img src="../assets/images/favicon/favicon.svg" alt="" width="24" height="24">
-    </a>
-    <nav class="nav-links">
-      <a href="../projects.html">Projects</a>
-      <a href="../notes.html">Notes</a>
-      <a href="../about.html">About</a>
-    </nav>
-    <a href="../index.html#contact" class="nav-contact">Contact ↗</a>
-  </header>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrapper">
+        <a href="../index.html" class="brand-logo" aria-label="Home">
+          <img
+            src="../assets/images/favicon/favicon.svg"
+            alt=""
+            width="34"
+            height="34"
+          />
+        </a>
 
-  <main class="project-page">
-    <div class="eyebrow">LAB-002 / SOFTWARE &amp; NETWORKING</div>
-    <h1>Python Network Scanner.</h1>
-    <p class="lede">
-      A small network utility built with Python socket programming to explore TCP connectivity, port scanning and
-      network visibility.
-    </p>
+        <nav class="nav-links">
+          <a href="../projects.html">Projects</a>
+          <a href="../notes.html">Notes</a>
+          <a href="../about.html">About</a>
+        </nav>
 
-    <div class="meta">
-      <span>PYTHON</span>
-      <span>SOCKETS</span>
-      <span>TCP/IP</span>
-      <span>NETWORK RECONNAISSANCE</span>
-      <span>COMPLETED</span>
-    </div>
-
-    <div class="actions">
-      <a class="primary" href="https://github.com/love-eskom/python-network-scanner" target="_blank"
-        rel="noopener noreferrer">
-        View repository ↗
-      </a>
-      <a href="../projects.html">All projects</a>
-    </div>
-
-    <section>
-      <div class="section-label">01 / PROJECT CONTEXT</div>
-      <h2>Exploring networks with Python</h2>
-      <p>
-        This Python network scanner explores how network connections can be tested programmatically. It uses socket
-        programming to attempt connections to selected ports and reports which services appear reachable.
-      </p>
-      <p>
-        The project connects software development with practical networking: rather than relying only on a graphical
-        scanner, it builds a small tool and exposes the logic behind port scanning.
-      </p>
-    </section>
-
-    <section>
-      <div class="section-label">02 / IMPLEMENTATION</div>
-      <h2>The scanning workflow</h2>
-      <div class="grid">
-        <article class="tile">
-          <span class="num">01 / TARGET</span>
-          <h3>Target handling</h3>
-          <p>Accept a target host and a port or port range for scanning.</p>
-        </article>
-
-        <article class="tile">
-          <span class="num">02 / CONNECTION</span>
-          <h3>Socket connections</h3>
-          <p>Use Python socket connection attempts to test port reachability.</p>
-        </article>
-
-        <article class="tile">
-          <span class="num">03 / RESULTS</span>
-          <h3>Port reporting</h3>
-          <p>Present the results so reachable ports can be identified.</p>
-        </article>
+        <a href="../index.html#contact" class="nav-contact">
+          Contact <span>↗</span>
+        </a>
       </div>
-    </section>
+    </header>
 
-    <section>
-      <div class="section-label">03 / TECHNICAL CONCEPTS</div>
-      <h2>Networking through code</h2>
-      <ul>
-        <li>Python's socket programming interface.</li>
-        <li>TCP connection attempts using <code>connect_ex</code>.</li>
-        <li>Reusable functions for scanning an individual port and a range.</li>
-        <li>Interpreting connection results and handling scan input.</li>
-      </ul>
-    </section>
-
-    <section>
-      <div class="section-label">04 / ENGINEERING CONSIDERATIONS</div>
-      <h2>Making a scanner useful and responsible</h2>
-      <p>
-        A port scanner is a measurement tool, not proof that a service is vulnerable. An open port indicates that a
-        connection was accepted; identifying the service and assessing its security require additional investigation.
-      </p>
-      <p>
-        Future improvements can include controlled concurrency, timeouts, clearer error handling and optional service
-        identification. Only scan systems you own or have explicit permission to assess.
-      </p>
-    </section>
-
-    <section>
-      <div class="section-label">05 / VALIDATION</div>
-      <h2>Scan output &amp; report evidence</h2>
-      <p>
-        Tested against a controlled local target to verify TCP port reachability detection, terminal reporting, and
-        structured JSON output generation.
+    <main class="project-page">
+      <div class="eyebrow">LAB-002 / SOFTWARE &amp; NETWORKING</div>
+      <h1>Python Network Scanner.</h1>
+      <p class="lede">
+        A small network utility built with Python socket programming to explore
+        TCP connectivity, port scanning and network visibility.
       </p>
 
-      <!-- Validation Evidence Grid -->
-      <div class="evidence-grid evidence-grid-2">
-        <figure class="case-study-figure">
-          <img src="../assets/images/lab-002/output.png"
-            alt="Terminal output showing TCP port scan results and reachable services">
-          <figcaption>FIG 01 — Console output displaying target port scan execution and open port detection.
-          </figcaption>
-        </figure>
-
-        <figure class="case-study-figure">
-          <img src="../assets/images/lab-002/output-json.png" alt="Structured JSON export of port scan results">
-          <figcaption>FIG 02 — Structured JSON scan report generated for repeatable documentation and review.
-          </figcaption>
-        </figure>
+      <div class="meta">
+        <span>PYTHON</span>
+        <span>SOCKETS</span>
+        <span>TCP/IP</span>
+        <span>NETWORK RECONNAISSANCE</span>
+        <span>COMPLETED</span>
       </div>
-    </section>
 
-    <div class="footer">
-      <div>
-        <div class="eyebrow">BUILD. DETECT. DEFEND.</div>
-        <p>Software · Networks · Security</p>
+      <div class="actions">
+        <a
+          class="primary"
+          href="https://github.com/love-eskom/python-network-scanner"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View repository ↗
+        </a>
+        <a href="../projects.html">All projects</a>
       </div>
-      <a href="../projects.html">← Back to projects</a>
-    </div>
-  </main>
-</body>
 
+      <section>
+        <div class="section-label">01 / PROJECT CONTEXT</div>
+        <h2>Exploring networks with Python</h2>
+        <p>
+          This Python network scanner explores how network connections can be
+          tested programmatically. It uses socket programming to attempt
+          connections to selected ports and reports which services appear
+          reachable.
+        </p>
+        <p>
+          The project connects software development with practical networking:
+          rather than relying only on a graphical scanner, it builds a small
+          tool and exposes the logic behind port scanning.
+        </p>
+      </section>
+
+      <section>
+        <div class="section-label">02 / IMPLEMENTATION</div>
+        <h2>The scanning workflow</h2>
+        <div class="grid">
+          <article class="tile">
+            <span class="num">01 / TARGET</span>
+            <h3>Target handling</h3>
+            <p>Accept a target host and a port or port range for scanning.</p>
+          </article>
+
+          <article class="tile">
+            <span class="num">02 / CONNECTION</span>
+            <h3>Socket connections</h3>
+            <p>
+              Use Python socket connection attempts to test port reachability.
+            </p>
+          </article>
+
+          <article class="tile">
+            <span class="num">03 / RESULTS</span>
+            <h3>Port reporting</h3>
+            <p>Present the results so reachable ports can be identified.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-label">03 / TECHNICAL CONCEPTS</div>
+        <h2>Networking through code</h2>
+        <ul>
+          <li>Python's socket programming interface.</li>
+          <li>TCP connection attempts using <code>connect_ex</code>.</li>
+          <li>
+            Reusable functions for scanning an individual port and a range.
+          </li>
+          <li>Interpreting connection results and handling scan input.</li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="section-label">04 / ENGINEERING CONSIDERATIONS</div>
+        <h2>Making a scanner useful and responsible</h2>
+        <p>
+          A port scanner is a measurement tool, not proof that a service is
+          vulnerable. An open port indicates that a connection was accepted;
+          identifying the service and assessing its security require additional
+          investigation.
+        </p>
+        <p>
+          Future improvements can include controlled concurrency, timeouts,
+          clearer error handling and optional service identification. Only scan
+          systems you own or have explicit permission to assess.
+        </p>
+      </section>
+
+      <section>
+        <div class="section-label">05 / VALIDATION</div>
+        <h2>Scan output &amp; report evidence</h2>
+        <p>
+          Tested against a controlled local target to verify TCP port
+          reachability detection, terminal reporting, and structured JSON output
+          generation.
+        </p>
+
+        <!-- Validation Evidence Grid -->
+        <div class="evidence-grid evidence-grid-2">
+          <figure class="case-study-figure">
+            <img
+              src="../assets/images/lab-002/output.png"
+              alt="Terminal output showing TCP port scan results and reachable services"
+            />
+            <figcaption>
+              FIG 01 — Console output displaying target port scan execution and
+              open port detection.
+            </figcaption>
+          </figure>
+
+          <figure class="case-study-figure">
+            <img
+              src="../assets/images/lab-002/output-json.png"
+              alt="Structured JSON export of port scan results"
+            />
+            <figcaption>
+              FIG 02 — Structured JSON scan report generated for repeatable
+              documentation and review.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="footer">
+        <div>
+          <div class="eyebrow">BUILD. DETECT. DEFEND.</div>
+          <p>Software · Networks · Security</p>
+        </div>
+        <a href="../projects.html">← Back to projects</a>
+      </div>
+    </main>
+  </body>
 </html>

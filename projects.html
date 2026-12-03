@@ -1,237 +1,198 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Projects & Labs | Khulekani</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="./assets/images/favicon/favicon.svg"
+    />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
 
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/projects.css">
-</head>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/projects.css" />
+  </head>
 
-<body>
-
+  <body>
     <header class="site-header">
-        <div class="container nav-wrapper">
+      <div class="container nav-wrapper">
+        <!-- Brand logo -->
+        <a href="index.html" class="brand-logo" aria-label="Home">
+          <img
+            src="./assets/images/favicon/favicon.svg"
+            alt=""
+            width="24"
+            height="24"
+          />
+        </a>
 
-            <!-- Brand logo -->
-            <a href="index.html" class="brand-logo" aria-label="Home">
-                <img src="./assets/images/favicon/favicon.svg" alt="" width="24" height="24">
-            </a>
+        <nav class="nav-links">
+          <a href="projects.html">Projects</a>
+          <a href="notes.html">Notes</a>
+          <a href="about.html">About</a>
+        </nav>
 
-            <nav class="nav-links">
-                <a href="projects.html">Projects</a>
-                <a href="notes.html">Notes</a>
-                <a href="about.html">About</a>
-            </nav>
-
-            <a href="index.html#contact" class="nav-contact">
-                Contact ↗
-            </a>
-
-        </div>
+        <a href="index.html#contact" class="nav-contact"> Contact ↗ </a>
+      </div>
     </header>
 
-
     <main>
+      <section class="page-hero container">
+        <span class="section-label">TECHNICAL PORTFOLIO / LAB DIRECTORY</span>
 
-        <section class="page-hero container">
+        <h1>Projects & Labs</h1>
 
-            <span class="section-label">TECHNICAL PORTFOLIO / LAB DIRECTORY</span>
+        <p>
+          Practical engineering work across cybersecurity, network
+          infrastructure, automation and software development. Each project
+          documents the problem, design decisions, implementation and
+          verification.
+        </p>
+      </section>
 
-            <h1>Projects & Labs</h1>
+      <section class="directory container">
+        <!-- SECURITY -->
+        <div class="directory-group">
+          <div class="directory-heading">
+            <h2>Security & Detection</h2>
+            <span>02 PROJECTS</span>
+          </div>
 
-            <p>
-                Practical engineering work across cybersecurity,
-                network infrastructure, automation and software development.
-                Each project documents the problem, design decisions,
-                implementation and verification.
-            </p>
+          <article class="directory-card">
+            <span class="directory-id">MiniSOC</span>
 
-        </section>
+            <div class="directory-content">
+              <h3>
+                <a href="projects/minisoc.html"> MiniSOC — Detection Engine </a>
+              </h3>
 
+              <p>
+                A modular event processing and stateful detection engine for
+                Linux authentication telemetry.
+              </p>
 
-        <section class="directory container">
-
-
-            <!-- SECURITY -->
-            <div class="directory-group">
-
-                <div class="directory-heading">
-                    <h2>Security & Detection</h2>
-                    <span>02 PROJECTS</span>
-                </div>
-
-
-                <article class="directory-card">
-
-                    <span class="directory-id">MiniSOC</span>
-
-                    <div class="directory-content">
-
-                        <h3>
-                            <a href="projects/minisoc.html">
-                                MiniSOC — Detection Engine
-                            </a>
-                        </h3>
-
-                        <p>
-                            A modular event processing and stateful detection
-                            engine for Linux authentication telemetry.
-                        </p>
-
-                        <div class="directory-tags">
-                            <span>Python</span>
-                            <span>Detection Engineering</span>
-                            <span>Pytest</span>
-                            <span>Event Models</span>
-                        </div>
-
-                    </div>
-
-                    <a href="projects/minisoc.html" class="project-link">
-                        Details ↗
-                    </a>
-
-                </article>
-
-
-                <article class="directory-card">
-
-                    <span class="directory-id">LAB-003</span>
-
-                    <div class="directory-content">
-
-                        <h3>
-                            <a href="projects/lab-003-soc.html">
-                                SOC Log Triage & Detection Toolkit
-                            </a>
-                        </h3>
-
-                        <p>
-                            A log-analysis utility that detects suspicious
-                            authentication behaviour, evaluates security
-                            conditions and generates incident reports.
-                        </p>
-
-                        <div class="directory-tags">
-                            <span>Python</span>
-                            <span>Log Analysis</span>
-                            <span>JSON</span>
-                            <span>CSV</span>
-                        </div>
-
-                    </div>
-
-                    <a href="projects/lab-003-soc.html" class="project-link">
-                        Details ↗
-                    </a>
-
-                </article>
-
+              <div class="directory-tags">
+                <span>Python</span>
+                <span>Detection Engineering</span>
+                <span>Pytest</span>
+                <span>Event Models</span>
+              </div>
             </div>
 
+            <a href="projects/minisoc.html" class="project-link"> Details ↗ </a>
+          </article>
 
-            <!-- NETWORKING -->
-            <div class="directory-group">
+          <article class="directory-card">
+            <span class="directory-id">LAB-003</span>
 
-                <div class="directory-heading">
-                    <h2>Networking & Infrastructure</h2>
-                    <span>02 PROJECTS</span>
-                </div>
+            <div class="directory-content">
+              <h3>
+                <a href="projects/lab-003-soc.html">
+                  SOC Log Triage & Detection Toolkit
+                </a>
+              </h3>
 
+              <p>
+                A log-analysis utility that detects suspicious authentication
+                behaviour, evaluates security conditions and generates incident
+                reports.
+              </p>
 
-                <article class="directory-card">
-
-                    <span class="directory-id">LAB-001</span>
-
-                    <div class="directory-content">
-
-                        <h3>
-                            <a href="projects/lab-001-network.html">
-                                Enterprise Office Network
-                            </a>
-                        </h3>
-
-                        <p>
-                            Multi-department enterprise network featuring
-                            segmentation, inter-VLAN routing, DHCP, DNS
-                            and access control policies.
-                        </p>
-
-                        <div class="directory-tags">
-                            <span>VLANs</span>
-                            <span>ACLs</span>
-                            <span>Routing</span>
-                            <span>Packet Tracer</span>
-                        </div>
-
-                    </div>
-
-                    <a href="projects/lab-001-network.html" class="project-link">
-                        Details ↗
-                    </a>
-
-                </article>
-
-
-                <article class="directory-card">
-
-                    <span class="directory-id">LAB-002</span>
-
-                    <div class="directory-content">
-
-                        <h3>
-                            <a href="projects/lab-002-scanner.html">
-                                Python Network Scanner
-                            </a>
-                        </h3>
-
-                        <p>
-                            A network discovery utility exploring
-                            TCP connectivity, socket programming,
-                            port scanning and automation.
-                        </p>
-
-                        <div class="directory-tags">
-                            <span>Python</span>
-                            <span>TCP</span>
-                            <span>Sockets</span>
-                            <span>Networking</span>
-                        </div>
-
-                    </div>
-
-                    <a href="projects/lab-002-scanner.html" class="project-link">
-                        Details ↗
-                    </a>
-
-                </article>
-
+              <div class="directory-tags">
+                <span>Python</span>
+                <span>Log Analysis</span>
+                <span>JSON</span>
+                <span>CSV</span>
+              </div>
             </div>
 
+            <a href="projects/lab-003-soc.html" class="project-link">
+              Details ↗
+            </a>
+          </article>
+        </div>
 
-        </section>
+        <!-- NETWORKING -->
+        <div class="directory-group">
+          <div class="directory-heading">
+            <h2>Networking & Infrastructure</h2>
+            <span>02 PROJECTS</span>
+          </div>
 
+          <article class="directory-card">
+            <span class="directory-id">LAB-001</span>
+
+            <div class="directory-content">
+              <h3>
+                <a href="projects/lab-001-network.html">
+                  Enterprise Office Network
+                </a>
+              </h3>
+
+              <p>
+                Multi-department enterprise network featuring segmentation,
+                inter-VLAN routing, DHCP, DNS and access control policies.
+              </p>
+
+              <div class="directory-tags">
+                <span>VLANs</span>
+                <span>ACLs</span>
+                <span>Routing</span>
+                <span>Packet Tracer</span>
+              </div>
+            </div>
+
+            <a href="projects/lab-001-network.html" class="project-link">
+              Details ↗
+            </a>
+          </article>
+
+          <article class="directory-card">
+            <span class="directory-id">LAB-002</span>
+
+            <div class="directory-content">
+              <h3>
+                <a href="projects/lab-002-scanner.html">
+                  Python Network Scanner
+                </a>
+              </h3>
+
+              <p>
+                A network discovery utility exploring TCP connectivity, socket
+                programming, port scanning and automation.
+              </p>
+
+              <div class="directory-tags">
+                <span>Python</span>
+                <span>TCP</span>
+                <span>Sockets</span>
+                <span>Networking</span>
+              </div>
+            </div>
+
+            <a href="projects/lab-002-scanner.html" class="project-link">
+              Details ↗
+            </a>
+          </article>
+        </div>
+      </section>
     </main>
 
-
     <footer class="site-footer">
-        <div class="container footer-content">
-            <p class="tagline">BUILD &middot; DETECT &middot; DEFEND</p>
-            <span class="footer-copy">&copy; 2026</span>
-        </div>
+      <div class="container footer-content">
+        <p class="tagline">BUILD &middot; DETECT &middot; DEFEND</p>
+        <span class="footer-copy">&copy; 2026</span>
+      </div>
     </footer>
-
-</body>
-
+  </body>
 </html>

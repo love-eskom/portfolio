@@ -1,161 +1,219 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SOC Log Triage &amp; Detection Toolkit | Khulekani</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../assets/images/favicon/favicon.svg"
+    />
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SOC Log Triage &amp; Detection Toolkit | Khulekani</title>
-  <meta name="description"
-    content="A Python SOC detection project covering log processing, rule-based detection and structured reporting.">
+    <meta
+      name="description"
+      content="A Python SOC detection project covering log processing, rule-based detection and structured reporting."
+    />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/projects.css">
-</head>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/projects.css" />
+  </head>
 
-<body>
-  <header class="navbar">
-    <a href="../index.html" class="logo">khulekani<span>.dev</span></a>
-    <nav class="nav-links">
-      <a href="../projects.html">Projects</a>
-      <a href="../notes.html">Notes</a>
-      <a href="../about.html">About</a>
-    </nav>
-    <a href="../index.html#contact" class="nav-contact">Contact ↗</a>
-  </header>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrapper">
+        <a href="../index.html" class="brand-logo" aria-label="Home">
+          <img
+            src="../assets/images/favicon/favicon.svg"
+            alt=""
+            width="34"
+            height="34"
+          />
+        </a>
 
-  <main class="project-page">
-    <div class="eyebrow">LAB-003 / SECURITY &amp; SOFTWARE</div>
-    <h1>SOC Log Triage &amp; Detection Toolkit.</h1>
-    <p class="lede">
-      A Python-based security monitoring project exploring log processing, suspicious-activity detection and structured
-      reporting.
-    </p>
+        <nav class="nav-links">
+          <a href="../projects.html">Projects</a>
+          <a href="../notes.html">Notes</a>
+          <a href="../about.html">About</a>
+        </nav>
 
-    <div class="meta">
-      <span>PYTHON</span>
-      <span>LOG ANALYSIS</span>
-      <span>DETECTION RULES</span>
-      <span>JSON / CSV</span>
-      <span>COMPLETED</span>
-    </div>
-
-    <div class="actions">
-      <a class="primary" href="https://github.com/love-eskom/Security-Log-Analysis-Pipeline" target="_blank"
-        rel="noopener noreferrer">
-        View repository ↗
-      </a>
-      <a href="../projects.html">All projects</a>
-    </div>
-
-    <section>
-      <div class="section-label">01 / PROJECT CONTEXT</div>
-      <h2>Turning security logs into useful signals</h2>
-      <p>
-        This Python-based SOC detection tool explores a practical security-monitoring workflow: generating and parsing
-        log data, evaluating activity against detection conditions, and producing reports that make suspicious behaviour
-        easier to review.
-      </p>
-      <p>
-        The project demonstrates how Python, object-oriented design and timestamp-based analysis can be applied to
-        defensive security tasks.
-      </p>
-    </section>
-
-    <section>
-      <div class="section-label">02 / CAPABILITIES</div>
-      <h2>Detection and reporting workflow</h2>
-      <div class="grid">
-        <article class="tile">
-          <span class="num">01 / INPUT</span>
-          <h3>Log generation &amp; parsing</h3>
-          <p>Generate and process sample security log activity for analysis.</p>
-        </article>
-
-        <article class="tile">
-          <span class="num">02 / DETECTION</span>
-          <h3>Rule-based analysis</h3>
-          <p>Identify patterns including repeated failed logins, after-hours activity and PowerShell-related events.</p>
-        </article>
-
-        <article class="tile">
-          <span class="num">03 / OUTPUT</span>
-          <h3>Structured reporting</h3>
-          <p>Export detection results in JSON and CSV formats for review.</p>
-        </article>
+        <a href="../index.html#contact" class="nav-contact">
+          Contact <span>↗</span>
+        </a>
       </div>
-    </section>
+    </header>
 
-    <section>
-      <div class="section-label">03 / IMPLEMENTATION</div>
-      <h2>Python concepts applied</h2>
-      <ul>
-        <li>Object-oriented programming to organize the tool's components.</li>
-        <li>Regular expressions and datetime handling for log parsing and time-based analysis.</li>
-        <li>Failed-login detection using timestamps and a defined threshold.</li>
-        <li>Alert generation for suspicious activity, including after-hours and PowerShell events.</li>
-        <li>JSON and CSV reporting for machine-readable and tabular output.</li>
-      </ul>
-    </section>
-
-    <section>
-      <div class="section-label">04 / ENGINEERING REFLECTION</div>
-      <h2>What this project demonstrates</h2>
-      <p>
-        This project is an earlier, more focused detection tool. It provides a practical foundation in log processing
-        and rule-based detection. MiniSOC is a separate, more modular project that builds on these interests through
-        normalized event models, parser abstractions and a more extensible architecture.
-      </p>
-      <div class="callout">
-        Portfolio distinction: this project demonstrates a working SOC-style detection workflow; MiniSOC explores the
-        architecture of a more extensible detection engine.
-      </div>
-    </section>
-
-    <section>
-      <div class="section-label">05 / VALIDATION</div>
-      <h2>Detection output &amp; report evidence</h2>
-      <p>
-        Executing the pipeline against simulated authentication and endpoint activity flags threshold-based brute-force
-        attempts, after-hours access, and suspicious PowerShell execution, exporting alerts to both JSON and CSV
-        formats.
+    <main class="project-page">
+      <div class="eyebrow">LAB-003 / SECURITY &amp; SOFTWARE</div>
+      <h1>SOC Log Triage &amp; Detection Toolkit.</h1>
+      <p class="lede">
+        A Python-based security monitoring project exploring log processing,
+        suspicious-activity detection and structured reporting.
       </p>
 
-      <!-- 3-Column Evidence Grid -->
-      <div class="evidence-grid">
-        <figure class="case-study-figure">
-          <img src="../assets/images/lab-003/output.png"
-            alt="Terminal output from Security Log Analysis Pipeline showing severity-ranked alerts">
-          <figcaption>FIG 01 — Console alert output from running the detection pipeline.</figcaption>
-        </figure>
-
-        <figure class="case-study-figure">
-          <img src="../assets/images/lab-003/log-json.png"
-            alt="Structured JSON alert output generated by the log triage tool">
-          <figcaption>FIG 02 — Structured JSON alert export (logs.json).</figcaption>
-        </figure>
-
-        <figure class="case-study-figure">
-          <img src="../assets/images/lab-003/log-csv.png" alt="CSV alert summary generated by the log triage tool">
-          <figcaption>FIG 03 — Tabular CSV report export (logs.csv).</figcaption>
-        </figure>
+      <div class="meta">
+        <span>PYTHON</span>
+        <span>LOG ANALYSIS</span>
+        <span>DETECTION RULES</span>
+        <span>JSON / CSV</span>
+        <span>COMPLETED</span>
       </div>
-    </section>
 
-    <div class="footer">
-      <div>
-        <div class="eyebrow">BUILD. DETECT. DEFEND.</div>
-        <p>Software · Networks · Security</p>
+      <div class="actions">
+        <a
+          class="primary"
+          href="https://github.com/love-eskom/Security-Log-Analysis-Pipeline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View repository ↗
+        </a>
+        <a href="../projects.html">All projects</a>
       </div>
-      <a href="../projects.html">← Back to projects</a>
-    </div>
-    
-  </main>
-</body>
 
+      <section>
+        <div class="section-label">01 / PROJECT CONTEXT</div>
+        <h2>Turning security logs into useful signals</h2>
+        <p>
+          This Python-based SOC detection tool explores a practical
+          security-monitoring workflow: generating and parsing log data,
+          evaluating activity against detection conditions, and producing
+          reports that make suspicious behaviour easier to review.
+        </p>
+        <p>
+          The project demonstrates how Python, object-oriented design and
+          timestamp-based analysis can be applied to defensive security tasks.
+        </p>
+      </section>
+
+      <section>
+        <div class="section-label">02 / CAPABILITIES</div>
+        <h2>Detection and reporting workflow</h2>
+        <div class="grid">
+          <article class="tile">
+            <span class="num">01 / INPUT</span>
+            <h3>Log generation &amp; parsing</h3>
+            <p>
+              Generate and process sample security log activity for analysis.
+            </p>
+          </article>
+
+          <article class="tile">
+            <span class="num">02 / DETECTION</span>
+            <h3>Rule-based analysis</h3>
+            <p>
+              Identify patterns including repeated failed logins, after-hours
+              activity and PowerShell-related events.
+            </p>
+          </article>
+
+          <article class="tile">
+            <span class="num">03 / OUTPUT</span>
+            <h3>Structured reporting</h3>
+            <p>Export detection results in JSON and CSV formats for review.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-label">03 / IMPLEMENTATION</div>
+        <h2>Python concepts applied</h2>
+        <ul>
+          <li>
+            Object-oriented programming to organize the tool's components.
+          </li>
+          <li>
+            Regular expressions and datetime handling for log parsing and
+            time-based analysis.
+          </li>
+          <li>
+            Failed-login detection using timestamps and a defined threshold.
+          </li>
+          <li>
+            Alert generation for suspicious activity, including after-hours and
+            PowerShell events.
+          </li>
+          <li>
+            JSON and CSV reporting for machine-readable and tabular output.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="section-label">04 / ENGINEERING REFLECTION</div>
+        <h2>What this project demonstrates</h2>
+        <p>
+          This project is an earlier, more focused detection tool. It provides a
+          practical foundation in log processing and rule-based detection.
+          MiniSOC is a separate, more modular project that builds on these
+          interests through normalized event models, parser abstractions and a
+          more extensible architecture.
+        </p>
+        <div class="callout">
+          Portfolio distinction: this project demonstrates a working SOC-style
+          detection workflow; MiniSOC explores the architecture of a more
+          extensible detection engine.
+        </div>
+      </section>
+
+      <section>
+        <div class="section-label">05 / VALIDATION</div>
+        <h2>Detection output &amp; report evidence</h2>
+        <p>
+          Executing the pipeline against simulated authentication and endpoint
+          activity flags threshold-based brute-force attempts, after-hours
+          access, and suspicious PowerShell execution, exporting alerts to both
+          JSON and CSV formats.
+        </p>
+
+        <!-- 3-Column Evidence Grid -->
+        <div class="evidence-grid">
+          <figure class="case-study-figure">
+            <img
+              src="../assets/images/lab-003/output.png"
+              alt="Terminal output from Security Log Analysis Pipeline showing severity-ranked alerts"
+            />
+            <figcaption>
+              FIG 01 — Console alert output from running the detection pipeline.
+            </figcaption>
+          </figure>
+
+          <figure class="case-study-figure">
+            <img
+              src="../assets/images/lab-003/log-json.png"
+              alt="Structured JSON alert output generated by the log triage tool"
+            />
+            <figcaption>
+              FIG 02 — Structured JSON alert export (logs.json).
+            </figcaption>
+          </figure>
+
+          <figure class="case-study-figure">
+            <img
+              src="../assets/images/lab-003/log-csv.png"
+              alt="CSV alert summary generated by the log triage tool"
+            />
+            <figcaption>
+              FIG 03 — Tabular CSV report export (logs.csv).
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="footer">
+        <div>
+          <div class="eyebrow">BUILD. DETECT. DEFEND.</div>
+          <p>Software · Networks · Security</p>
+        </div>
+        <a href="../projects.html">← Back to projects</a>
+      </div>
+    </main>
+  </body>
 </html>
