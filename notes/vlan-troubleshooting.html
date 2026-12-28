@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VLAN Troubleshooting | Engineering Notes — Khulekani</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../assets/images/favicon/favicon.svg"
+    />
+    <meta
+      name="description"
+      content="Engineering notes on diagnosing inter-VLAN communication, trunking, routing, DHCP, and ACL issues in segmented networks."
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/engineering-notes.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrapper">
+        <a href="../index.html" class="brand-logo" aria-label="Home">
+          <img
+            src="../assets/images/favicon/favicon.svg"
+            alt=""
+            width="24"
+            height="24"
+          />
+        </a>
+        <nav class="nav-links">
+          <a href="../projects.html">Projects</a>
+          <a href="../notes.html">Notes</a>
+          <a href="../about.html">About</a>
+        </nav>
+        <a href="../index.html#contact" class="nav-contact"
+          >Contact <span>↗</span></a
+        >
+      </div>
+    </header>
+
+    <main class="note-page">
+      <header class="note-hero">
+        <div class="note-eyebrow">ENGINEERING NOTES / NETWORK ENGINEERING</div>
+        <h1>VLAN Troubleshooting.</h1>
+        <p class="note-lede">
+          A structured, layer-by-layer approach to diagnosing inter-VLAN
+          communication, trunking, routing, and access-control issues in
+          segmented networks.
+        </p>
+
+        <div class="note-meta">
+          <span>NETWORK ENGINEERING</span>
+          <span>VLANS &amp; TRUNKING</span>
+          <span>INTER-VLAN ROUTING</span>
+          <span>LAB-001</span>
+        </div>
+
+        <div class="note-actions">
+          <a class="note-action-primary" href="../projects/lab-001-network.html"
+            >View LAB-001 ↗</a
+          >
+          <a href="../index.html#notes">Back to engineering notes</a>
+        </div>
+      </header>
+
+      <div class="note-content">
+        <section>
+          <div class="section-label">01 / CONCEPT</div>
+          <h2>Isolate the layer before changing config</h2>
+          <p>
+            When two hosts in different VLANs cannot communicate, guessing at
+            router or switch configurations wastes time and often introduces new
+            faults. Because inter-VLAN traffic depends on Layer 2 switching,
+            Layer 3 routing, and security policies working together, a single
+            mismatch anywhere along the path breaks connectivity.
+          </p>
+          <p>
+            Working systematically from the host outward—verifying IP
+            addressing, access ports, trunks, gateways, and ACLs in
+            order—narrows the fault to a specific device and configuration
+            block.
+          </p>
+          <div class="note-callout">
+            <strong>Core idea</strong><br />
+            Confirm local reachability inside the VLAN before troubleshooting
+            traffic across VLAN boundaries.
+          </div>
+        </section>
+
+        <section>
+          <div class="section-label">02 / DIAGNOSTIC FLOW</div>
+          <h2>Check the path in order</h2>
+          <div class="note-flow">
+            <div class="note-flow-item">
+              <span>01 / HOST</span>
+              <strong>IP, mask &amp; gateway</strong>
+            </div>
+            <div class="note-flow-item">
+              <span>02 / ACCESS PORT</span>
+              <strong>VLAN assignment</strong>
+            </div>
+            <div class="note-flow-item">
+              <span>03 / TRUNK</span>
+              <strong>802.1Q allowed VLANs</strong>
+            </div>
+            <div class="note-flow-item is-highlighted">
+              <span>04 / ROUTING</span>
+              <strong>Subinterfaces / SVIs</strong>
+            </div>
+            <div class="note-flow-item">
+              <span>05 / POLICY</span>
+              <strong>ACLs &amp; firewalls</strong>
+            </div>
+            <div class="note-flow-item">
+              <span>06 / RETURN PATH</span>
+              <strong>Symmetric routing</strong>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-label">03 / LAYER 2 CHECKS</div>
+          <h2>Verify VLAN membership and trunk links</h2>
+          <div class="note-grid">
+            <article class="note-card">
+              <span class="note-card-index">ACCESS PORTS</span>
+              <h3>Correct VLAN &amp; mode</h3>
+              <p>
+                Confirm each end-host port is set to
+                <code>switchport mode access</code> and assigned to the intended
+                VLAN ID. Verify the VLAN itself exists in the switch database
+                and is active.
+              </p>
+            </article>
+            <article class="note-card">
+              <span class="note-card-index">TRUNK LINKS</span>
+              <h3>Tagging &amp; allowed lists</h3>
+              <p>
+                Confirm uplinks between switches and routers are operating as
+                trunks, the native VLAN matches on both ends, and the target
+                VLAN is not pruned from the allowed list.
+              </p>
+            </article>
+          </div>
+          <pre><code>Switch# show vlan brief
+Switch# show interfaces trunk
+Switch# show interfaces status</code></pre>
+        </section>
+
+        <section>
+          <div class="section-label">04 / LAYER 3 CHECKS</div>
+          <h2>Verify gateways and inter-VLAN routing</h2>
+          <p>
+            Hosts in separate VLANs rely on a Layer 3 interface—either a
+            router-on-a-stick subinterface or a Layer 3 switch SVI—to forward
+            packets between subnets.
+          </p>
+          <ul>
+            <li>
+              <strong>Default gateway:</strong> confirm the host's gateway IP
+              matches the router subinterface or SVI IP for its subnet.
+            </li>
+            <li>
+              <strong>Encapsulation tag:</strong> on router-on-a-stick, verify
+              <code>encapsulation dot1Q &lt;vlan-id&gt;</code> matches the exact
+              VLAN ID.
+            </li>
+            <li>
+              <strong>Interface state:</strong> ensure the parent physical
+              interface is not <code>administratively down</code> and SVIs are
+              <code>up/up</code>.
+            </li>
+            <li>
+              <strong>Routing enabled:</strong> on multilayer switches, confirm
+              <code>ip routing</code> is active so connected VLANs are placed in
+              the routing table.
+            </li>
+          </ul>
+          <pre><code>Router# show ip interface brief
+Router# show ip route connected
+Router# show running-config interface g0/0.10</code></pre>
+        </section>
+
+        <section>
+          <div class="section-label">05 / POLICIES &amp; SERVICES</div>
+          <h2>Check ACLs, DHCP, and return traffic</h2>
+          <p>
+            Even with healthy Layer 2 and Layer 3 paths, traffic can still fail
+            silently due to filtering or incomplete host configuration.
+          </p>
+          <ul>
+            <li>
+              <strong>Access Control Lists:</strong> check inbound and outbound
+              ACLs on subinterfaces/SVIs for an unintended deny or missing
+              <code>permit</code> rule before the implicit deny.
+            </li>
+            <li>
+              <strong>DHCP &amp; DNS:</strong> if a host shows an APIPA address
+              (<code>169.254.x.x</code>), verify DHCP pool ranges and
+              <code>ip helper-address</code> relay settings.
+            </li>
+            <li>
+              <strong>One-way reachability:</strong> if pings time out in one
+              direction, inspect host firewalls and confirm the destination has
+              a valid route back to the source subnet.
+            </li>
+          </ul>
+          <div class="note-callout">
+            <strong>Troubleshooting tip</strong><br />
+            Check hit counts with <code>show access-lists</code> while sending
+            test traffic—incrementing counters immediately tell you which rule
+            is matching your packet.
+          </div>
+        </section>
+
+        <section>
+          <div class="section-label">06 / COMMON MISTAKES</div>
+          <h2>Frequent root causes in lab &amp; office builds</h2>
+          <div class="note-grid">
+            <article class="note-card">
+              <span class="note-card-index">MISTAKE 01</span>
+              <h3>Subnet mask mismatch</h3>
+              <p>
+                A host configured with <code>/24</code> instead of
+                <code>/26</code> may treat another VLAN's IP as local and ARP
+                for it instead of sending traffic to the gateway.
+              </p>
+            </article>
+            <article class="note-card">
+              <span class="note-card-index">MISTAKE 02</span>
+              <h3>Missing VLAN on transit switch</h3>
+              <p>
+                When a VLAN spans multiple switches, forgetting to create it on
+                an intermediate switch drops tagged frames silently.
+              </p>
+            </article>
+            <article class="note-card">
+              <span class="note-card-index">MISTAKE 03</span>
+              <h3>ACL placed on wrong direction</h3>
+              <p>
+                Applying an extended ACL <code>out</code> instead of
+                <code>in</code> (or on the wrong VLAN interface) can block
+                return traffic or leave the intended path unfiltered.
+              </p>
+            </article>
+            <article class="note-card">
+              <span class="note-card-index">MISTAKE 04</span>
+              <h3>Shutdown parent interface</h3>
+              <p>
+                Subinterfaces inherit the physical port's state—leaving
+                <code>g0/0</code> shut keeps every subinterface down even when
+                each subinterface is configured.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-label">07 / QUICK CHECKLIST</div>
+          <h2>Minimum verification sequence</h2>
+          <ol>
+            <li>
+              Ping the host's own default gateway to confirm Layer 2 path.
+            </li>
+            <li>
+              Ping another host in the same VLAN to isolate local switching.
+            </li>
+            <li>
+              Check <code>show vlan brief</code> and
+              <code>show interfaces trunk</code> on each switch in the path.
+            </li>
+            <li>
+              Confirm the remote host's gateway and subnet mask are correct.
+            </li>
+            <li>Verify routes and ACL hit counts on the Layer 3 gateway.</li>
+            <li>Re-test bidirectional traffic between the two VLANs.</li>
+          </ol>
+        </section>
+      </div>
+
+      <footer class="note-footer">
+        <div>
+          <div class="note-eyebrow">BUILD. DETECT. DEFEND.</div>
+          <p>Software · Networks · Security</p>
+        </div>
+        <a href="../index.html#notes">← Back to engineering notes</a>
+      </footer>
+    </main>
+  </body>
+</html>
